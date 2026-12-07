@@ -1,0 +1,19 @@
+{
+  "title": "Animals That Break Normal Biology (And Shouldn't Exist)",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "totalDurationInFrames": 450,
+  "scenes": [
+    {
+      "sceneId": "scene-01-hook",
+      "title": "2-Second Hook: Biological Anomaly",
+      "startFrame": 0,
+      "durationSec": 15,
+      "durationInFrames": 450,
+      "audioPath": null,
+      "narrationScript": "Right now, deep beneath the ocean, an animal is rewinding its own biological clock. No aging. No natural death. According to textbook biology, creatures like this shouldn't exist—yet they're rewriting the rules of life.",
+      "scriptHash": "initial"
+    }
+  ]
+}

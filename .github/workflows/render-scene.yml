@@ -1,0 +1,55 @@
+name: Render Scene 1
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'remotion-project/src/**'
+      - 'scripts/generate-scene.mjs'
+      - '.github/workflows/render-scene.yml'
+
+jobs:
+  render-scene-1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: remotion-project/package-lock.json
+
+      - name: Install Remotion dependencies
+        working-directory: remotion-project
+        run: npm ci
+
+      - name: Ensure Remotion browser
+        working-directory: remotion-project
+        run: npx remotion browser ensure
+
+      - name: Typecheck and lint Remotion project
+        working-directory: remotion-project
+        run: npm run lint
+
+      - name: Generate Scene 1 audio and render MP4
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CI: 'true'
+        run: node scripts/generate-scene.mjs --qa-frames
+
+      - name: Upload Scene 1 MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: scene-01-hook
+          path: |
+            remotion-project/out/scene-01-hook.mp4
+            remotion-project/out/qa/scene-01-hook/
+            remotion-project/src/data/manifest.json
+          retention-days: 14
