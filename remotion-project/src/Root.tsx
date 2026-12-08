@@ -1,11 +1,15 @@
 import React from "react";
 import { Composition } from "remotion";
 import { z } from "zod";
-import { Scene1Hook } from "./scenes/scene1/Scene1Hook";
+import { Scene1Hook, type Scene1Props } from "./scenes/scene1/Scene1Hook";
 
 const scene1Schema = z.object({
-  title: z.string().optional(),
+  audioPath: z.string().nullable(),
 });
+
+const defaultScene1Props: Scene1Props = {
+  audioPath: null,
+};
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -18,7 +22,7 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
         schema={scene1Schema}
-        defaultProps={{}}
+        defaultProps={defaultScene1Props}
       />
     </>
   );
