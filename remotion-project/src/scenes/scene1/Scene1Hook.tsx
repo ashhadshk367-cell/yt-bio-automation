@@ -1,34 +1,29 @@
-import React from 'react';
-import {Audio} from '@remotion/media';
-import {ThreeCanvas} from '@remotion/three';
-import {AbsoluteFill, staticFile, useVideoConfig} from 'remotion';
-import {BioHudOverlay} from './BioHudOverlay';
-import {BioOrganism3D, Scene1CameraRig} from './BioOrganism3D';
+import React from "react";
+import { Composition } from "remotion";
+import { z } from "zod";
+import { Scene1Hook, type Scene1Props } from "./scenes/scene1/Scene1Hook";
 
-export type Scene1Props = {
-  readonly audioPath: string | null;
+const scene1Schema = z.object({
+  audioPath: z.string().nullable(),
+});
+
+const defaultScene1Props: Scene1Props = {
+  audioPath: null,
 };
 
-export const Scene1Hook: React.FC<Scene1Props> = ({audioPath}) => {
-  const {width, height} = useVideoConfig();
-
+export const RemotionRoot: React.FC = () => {
   return (
-    <AbsoluteFill style={{backgroundColor: '#030712'}}>
-      {/* Base 3D Layer */}
-      <ThreeCanvas
-        width={width}
-        height={height}
-        camera={{fov: 45, near: 0.1, far: 100, position: [0, 1.4, 9.2]}}
-      >
-        <Scene1CameraRig />
-        <BioOrganism3D />
-      </ThreeCanvas>
-
-      {/* Layered 2.5D Cutaway & HUD Overlay */}
-      <BioHudOverlay />
-
-      {/* Synchronized Narration Audio (populated by scripts/generate-scene.mjs) */}
-      {audioPath ? <Audio src={staticFile(audioPath)} /> : null}
-    </AbsoluteFill>
+    <>
+      <Composition
+        id="Scene1Hook"
+        component={Scene1Hook}
+        durationInFrames={300}
+        fps={30}
+        width={1920}
+        height={1080}
+        schema={scene1Schema}
+        defaultProps={defaultScene1Props}
+      />
+    </>
   );
 };
